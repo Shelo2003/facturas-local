@@ -4,12 +4,14 @@ const container =
 const buscador =
   document.getElementById("buscar");
 
+let facturasGlobal = [];
+
 async function cargarFacturas() {
 
   const { data, error } = await supabaseClient
     .from("facturas")
     .select("*")
-    .order("id", { ascending: false });
+    .order("fecha", { ascending: false });
 
   if (error) {
     console.log(error);
@@ -17,9 +19,26 @@ async function cargarFacturas() {
     return;
   }
 
+  facturasGlobal = data;
   container.innerHTML = "";
 
-  data.forEach(factura => renderFactura(factura));
+  const grupos = agruparPorSemana(data);
+
+  Object.keys(grupos).forEach(semana => {
+
+    // 📅 TÍTULO DE SEMANA
+    const titulo = document.createElement("div");
+    titulo.classList.add("semana-title");
+    titulo.textContent = `📅 ${semana}`;
+
+    container.appendChild(titulo);
+
+    // 📦 FACTURAS
+    grupos[semana].forEach(factura => {
+      renderFactura(factura);
+    });
+
+  });
 }
 
 function renderFactura(factura) {
@@ -130,7 +149,7 @@ function renderFactura(factura) {
     window.location.href = "index.html";
   });
 
-  // 📄 WORD EXPORT (FIX FINAL)
+  // 📄 WORD EXPORT
   btnWORD.addEventListener("click", (e) => {
     e.stopPropagation();
 
@@ -143,18 +162,13 @@ function renderFactura(factura) {
 
       const html = `
         <html>
-          <head>
-            <meta charset="utf-8">
-          </head>
-          <body>
-            ${clone.innerHTML}
-          </body>
+          <head><meta charset="utf-8"></head>
+          <body>${clone.innerHTML}</body>
         </html>
       `;
 
       if (!window.htmlDocx) {
         showToast("Error: Word no cargado", "error");
-        console.log("htmlDocx undefined");
         return;
       }
 
@@ -176,6 +190,58 @@ function renderFactura(factura) {
 
   container.appendChild(card);
 }
+
+// =========================
+// 📅 AGRUPAR POR SEMANA
+// =========================
+
+function agruparPorSemana(facturas) {
+
+  const grupos = {};
+
+  facturas.forEach(f => {
+
+    const fecha = new Date(f.fecha);
+
+    const inicio = new Date(fecha);
+    inicio.setDate(fecha.getDate() - fecha.getDay());
+
+    const fin = new Date(inicio);
+    fin.setDate(inicio.getDate() + 6);
+
+    const key =
+      `Semana ${getWeekNumber(fecha)} (${formatDate(inicio)} → ${formatDate(fin)})`;
+
+    if (!grupos[key]) {
+      grupos[key] = [];
+    }
+
+    grupos[key].push(f);
+
+  });
+
+  return grupos;
+}
+
+function getWeekNumber(date) {
+
+  const firstJan = new Date(date.getFullYear(), 0, 1);
+  const days = Math.floor((date - firstJan) / (24 * 60 * 60 * 1000));
+
+  return Math.ceil((days + firstJan.getDay() + 1) / 7);
+}
+
+function formatDate(date) {
+
+  return date.toLocaleDateString("es-CL", {
+    day: "2-digit",
+    month: "short"
+  });
+}
+
+// =========================
+// 🚀 INIT
+// =========================
 
 cargarFacturas();
 

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Factura</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Crear Factura</h1>
+
+    <div class="form-group">
+      <label>Proveedor</label>
+      <input type="text" id="proveedor">
+    </div>
+
+    <div class="form-group">
+        <label>Número Factura</label>
+        <input
+            type="text"
+            id="numero_factura"
+        >
+    </div>
+
+
+
+
+
+
+
+    <div class="form-group">
+      <label>Fecha</label>
+      <input type="date" id="fecha">
+    </div>
+
+    <hr>
+
+    <h2>Productos</h2>
+
+    <div id="productos-container"></div>
+
+    <button id="agregar-producto">
+      Agregar Producto
+    </button>
+
+    <hr>
+
+    <h2 id="total">
+      Total: $0
+    </h2>
+
+    <button id="guardar-factura">
+      Guardar Factura
+    </button>
+
+    <br><br>
+
+    <a href="facturas.html" class="nav-btn">
+        Ver Facturas
+    </a>
+
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/crear-factura.js"></script>
+  <script src="js/utils.js"></script>
+
+
+
+  <div id="toast" class="toast"></div>
+
+
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facturas</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <!-- 🔥 WORD LIB (IMPORTANTE: ESTE ES EL BUENO) -->
+  <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1 class="titulo">Facturas Guardadas</h1>
+
+    <div class="filtros">
+      <input 
+        type="text" 
+        id="buscar" 
+        placeholder="🔍 Buscar por proveedor o N° factura"
+      >
+    </div>
+
+    <div id="facturas-container"></div>
+
+    <a href="index.html" class="nav-btn">
+      Crear Nueva Factura
+    </a>
+
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/supabase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/mostrar-facturas.js"></script>
+
+</body>
+</html>
